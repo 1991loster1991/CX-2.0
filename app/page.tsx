@@ -1225,7 +1225,7 @@ function CatalogWorkspace({ typologies, series, onSaveTypologies, onSaveSeries }
 function ProfileFigure({ profile }: { profile: ProfileReference }) {
   const [unavailable, setUnavailable] = useState(false);
   if (unavailable) return <span className="profile-figure-fallback">Sin<br />figura</span>;
-  return <img src={profileFigureUrl(profile)} alt={`Sección del perfil ${profile.code}: ${profile.description}`} loading="lazy" onError={() => setUnavailable(true)} />;
+  return <span className="profile-figure-zoom" tabIndex={0} aria-label={`Ver ampliada la sección del perfil ${profile.code}: ${profile.description}`}><img src={profileFigureUrl(profile)} alt={`Sección del perfil ${profile.code}: ${profile.description}`} loading="lazy" onError={() => setUnavailable(true)} /></span>;
 }
 
 function LibraryWorkspace() {
