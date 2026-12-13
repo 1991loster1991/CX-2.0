@@ -462,7 +462,7 @@ export default function Home() {
           });
           const existingIds = new Set((items as Typology[]).map((item) => item.id));
           const additions = defaultTypologies.filter((item) => !existingIds.has(item.id));
-          if (additions.length > 0) items = [...items, ...additions];
+          if (additions.length > 0) items = [...(items as Typology[]), ...additions];
         }
 
         if (collection.bucket === "series" && Array.isArray(items)) {
@@ -473,7 +473,7 @@ export default function Home() {
           });
           const existingIds = new Set((items as AluminumSeries[]).map((item) => item.id));
           const additions = defaultSeries.filter((item) => !existingIds.has(item.id));
-          if (additions.length > 0) items = [...items, ...additions];
+          if (additions.length > 0) items = [...(items as AluminumSeries[]), ...additions];
         }
 
         window.localStorage.setItem(collection.storageKey, JSON.stringify(items));
